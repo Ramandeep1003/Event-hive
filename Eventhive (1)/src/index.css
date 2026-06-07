@@ -1,0 +1,167 @@
+/* ============================================================
+   EventHive — "Playbill" theme
+   Warm editorial event-poster aesthetic: ink + amber on paper,
+   ticket-stub cards, a characterful display serif.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink:      #1a1614;   /* near-black warm */
+  --ink-soft: #5c5249;
+  --paper:    #f4ecdf;   /* warm paper */
+  --paper-2:  #efe5d4;
+  --card:     #fffdf8;
+  --amber:    #e0532f;   /* burnt orange accent */
+  --amber-2:  #f0a818;   /* gold */
+  --line:     #d8cbb4;
+  --line-ink: #1a1614;
+  --good:     #2f7d4f;
+
+  --display: 'Fraunces', Georgia, serif;
+  --body:    'Hanken Grotesk', system-ui, sans-serif;
+
+  --shadow: 6px 6px 0 var(--line-ink);
+  --shadow-sm: 3px 3px 0 var(--line-ink);
+
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { margin: 0; min-height: 100%; }
+
+body {
+  font-family: var(--body);
+  color: var(--ink);
+  background-color: var(--paper);
+  /* subtle paper grain via layered gradients */
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(224,83,47,0.06), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(240,168,24,0.07), transparent 45%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.012) 0 1px, transparent 1px 3px);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-family: var(--display); color: var(--ink); margin: 0 0 .4em; line-height: 1.05; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; letter-spacing: -.02em; }
+h3 { font-size: 1.45rem; font-weight: 600; }
+p  { margin: 0 0 .6em; color: var(--ink-soft); }
+a  { color: var(--amber); text-decoration: none; }
+
+/* ---------- layout ---------- */
+.page { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; }
+.eyebrow {
+  font-family: var(--body); font-weight: 700; font-size: .72rem;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--amber);
+  margin-bottom: .5rem;
+}
+
+/* ---------- navbar ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 20px;
+  padding: 14px 24px;
+  background: var(--ink);
+  border-bottom: 3px solid var(--amber);
+}
+.nav .brand {
+  font-family: var(--display); font-weight: 900; font-size: 1.4rem;
+  color: var(--paper); letter-spacing: -.02em; margin-right: auto;
+  display: flex; align-items: center; gap: 8px;
+}
+.nav .brand .dot { color: var(--amber-2); }
+.nav a, .nav span.role { color: var(--paper); font-weight: 600; font-size: .95rem; }
+.nav a:hover { color: var(--amber-2); }
+.nav .role {
+  font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
+  border: 1px solid var(--paper); border-radius: 100px; padding: 3px 10px; opacity: .85;
+}
+.nav-right { display: flex; align-items: center; gap: 14px; }
+
+/* ---------- buttons ---------- */
+.btn {
+  font-family: var(--body); font-weight: 700; font-size: .9rem;
+  cursor: pointer; border: 2px solid var(--ink); border-radius: 8px;
+  padding: 10px 18px; background: var(--amber); color: #fff;
+  box-shadow: var(--shadow-sm); transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover:not(:disabled) { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--line-ink); }
+.btn:active:not(:disabled) { transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--line-ink); }
+.btn:disabled { background: var(--line); color: var(--ink-soft); cursor: not-allowed; box-shadow: none; }
+.btn.ghost { background: transparent; color: var(--paper); border-color: var(--paper); box-shadow: none; padding: 7px 14px; }
+.btn.ghost:hover { background: var(--paper); color: var(--ink); transform: none; }
+.btn.dark { background: var(--ink); color: var(--paper); }
+.btn.block { width: 100%; }
+
+/* ---------- forms ---------- */
+.field { display: grid; gap: 6px; margin-bottom: 14px; }
+.field label { font-weight: 600; font-size: .82rem; letter-spacing: .03em; }
+.input, .select, .textarea {
+  font-family: var(--body); font-size: 1rem; color: var(--ink);
+  background: var(--card); border: 2px solid var(--ink); border-radius: 8px;
+  padding: 11px 13px; width: 100%; transition: box-shadow .12s ease;
+}
+.input:focus, .select:focus, .textarea:focus {
+  outline: none; box-shadow: var(--shadow-sm);
+}
+.textarea { resize: vertical; min-height: 90px; }
+
+/* ---------- auth card ---------- */
+.auth-wrap { max-width: 420px; margin: 56px auto; padding: 0 20px; }
+.card-panel {
+  background: var(--card); border: 2.5px solid var(--ink);
+  border-radius: 14px; padding: 32px; box-shadow: var(--shadow);
+}
+.alert { font-weight: 600; font-size: .88rem; padding: 9px 12px; border-radius: 8px; margin-bottom: 14px; }
+.alert.err { background: #fbe3dc; color: var(--amber); border: 1.5px solid var(--amber); }
+.alert.ok  { background: #e2f0e8; color: var(--good); border: 1.5px solid var(--good); }
+.swap { text-align: center; margin-top: 16px; font-size: .9rem; color: var(--ink-soft); }
+
+/* ---------- ticket-stub event cards ---------- */
+.events-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 10px; }
+.offline-pill {
+  font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  background: var(--amber-2); color: var(--ink); padding: 4px 10px; border-radius: 100px; border: 1.5px solid var(--ink);
+}
+.ticket {
+  position: relative; display: grid; grid-template-columns: 1fr auto;
+  background: var(--card); border: 2.5px solid var(--ink); border-radius: 14px;
+  margin-bottom: 22px; box-shadow: var(--shadow); overflow: hidden;
+  opacity: 0; transform: translateY(14px);
+  animation: rise .5s ease forwards;
+}
+@keyframes rise { to { opacity: 1; transform: none; } }
+.ticket-body { padding: 22px 24px; }
+.ticket-body .meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: .9rem; font-weight: 600; color: var(--ink); margin: 8px 0 4px; }
+.ticket-body .meta span { display: inline-flex; align-items: center; gap: 5px; }
+.ticket-desc { color: var(--ink-soft); font-size: .96rem; }
+.ticket-organiser { font-size: .78rem; color: var(--ink-soft); margin-top: 6px; font-style: italic; }
+/* the perforated stub on the right */
+.stub {
+  position: relative; width: 130px; padding: 22px 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: var(--paper-2);
+  border-left: 2.5px dashed var(--ink);
+  text-align: center;
+}
+.stub .cap-num { font-family: var(--display); font-weight: 900; font-size: 1.6rem; line-height: 1; }
+.stub .cap-lbl { font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+/* notches that sell the ticket illusion */
+.stub::before, .stub::after {
+  content: ""; position: absolute; left: -9px; width: 16px; height: 16px;
+  background: var(--paper); border: 2.5px solid var(--ink); border-radius: 50%;
+}
+.stub::before { top: -9px; }
+.stub::after  { bottom: -9px; }
+
+.empty { text-align: center; padding: 60px 0; color: var(--ink-soft); font-family: var(--display); font-style: italic; font-size: 1.3rem; }
+
+@media (max-width: 540px) {
+  .ticket { grid-template-columns: 1fr; }
+  .stub { flex-direction: row; gap: 16px; border-left: none; border-top: 2.5px dashed var(--ink); width: auto; }
+  .stub::before { left: -9px; top: auto; bottom: -9px; }
+  .stub::after { right: -9px; left: auto; bottom: -9px; }
+}
